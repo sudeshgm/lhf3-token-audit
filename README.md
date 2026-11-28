@@ -1,4 +1,4 @@
-# lhf3-token-audit — LHF3 Experiment -1: random / keep-last visual-token pruning audit
+# lhf3-token-audit: LHF3 Experiment −1, random / keep-last visual-token pruning audit
 
 ## Fixed design (pre-registered, do not change)
 - **Model:** `llava-hf/llava-1.5-7b-hf`, frozen, fp16, greedy decoding, max_new_tokens per standard LLaVA eval prompts (128).

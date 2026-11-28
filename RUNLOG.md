@@ -1,6 +1,6 @@
 # RUNLOG
 
-## 2026-10-19 17:xx IST — Step 1: repo setup + CPU validation (CPU side, no GPU)
+## 2026-10-19 17:xx IST: Step 1, repo setup + CPU validation (CPU side, no GPU)
 - Harness: custom minimal eval loop (not lmms-eval); see README "Harness".
 - Data: downloaded lmms-lab parquet shards on the CPU box (GQA testdev_balanced instructions+images,
   POPE data/test-0000{0,1,2}, TextVQA validation-00000); built `data/smoke/{gqa,pope,textvqa}.parquet`
@@ -47,7 +47,7 @@ Full diff: `python scripts/audit_llava_protocol.py` (output below).
 | system prompt | "...curious **human**... the **human's** questions." | conv_vicuna_v1: "...curious **user**... the **user's** questions." | **FIXED** (prompts.SYSTEM) |
 | TextVQA question case | lmms-lab raw, lowercase (`what is the brand…`) | capitalized (`What is the brand…`, = `str.capitalize()`) | **FIXED**: identical for 5000/5000 (before: 5/5000) |
 | TextVQA OCR line | `\nReference OCR token: a, b, …` | same | already identical, 5000/5000. **The OCR tokens were reaching the prompt.** |
-| lmms-lab ocr_tokens vs official file | — | — | identical, 5000/5000; row order identical (image ids) |
+| lmms-lab ocr_tokens vs official file | | — | identical, 5000/5000; row order identical (image ids) |
 | TextVQA GT answers | lmms-lab `answers` | TextVQA_0.5.1_val.json | identical, 5000/5000 |
 | suffix | `\nAnswer the question using a single word or phrase.` | same | OK (GQA 12578/12578 and POPE 8721/8721 matched prompts identical) |
 | template | `{SYS} USER: <image>\n{q} ASSISTANT:` | same (sep " ", roles USER/ASSISTANT) | OK |
@@ -57,7 +57,7 @@ Full diff: `python scripts/audit_llava_protocol.py` (output below).
 | TextVQA scorer | own re-implementation of EvalAI processor | m4c `TextVQAAccuracyEvaluator` | **REPLACED by the verbatim copy** (`third_party/m4c_evaluator.py`). The old one lacked `word_tokenize` (the `'s` split, comma/? strip) and used a slightly different COMMA_STRIP regex; it gave the same 61.25 on the 13B answers. |
 | GQA scorer | strip/lower/rstrip('.') on both sides | `convert_gqa_for_eval`: pred.rstrip('.').lower() == gold | aligned to the official one |
 | POPE parser | LLaVA eval_pope.py | same | OK. 13B answers rescored: 87.32/86.30/84.45 (paper 87.3/86.1/84.2) |
-| eval.py at 2d299b8 | `os.environ` lines placed before `from __future__` → **SyntaxError** | — | **FIXED**: env defaults moved into core.py |
+| eval.py at 2d299b8 | `os.environ` lines placed before `from __future__` → **SyntaxError** | | **FIXED**: env defaults moved into core.py |
 
 Scorer validation on the official llava-v1.5-13b answers: TextVQA **61.25** (paper 61.3), GQA **63.31** (paper 63.3),
 POPE mean F1 **86.02** (paper 85.9).
