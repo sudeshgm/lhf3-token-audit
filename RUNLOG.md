@@ -47,7 +47,7 @@ Full diff: `python scripts/audit_llava_protocol.py` (output below).
 | system prompt | "...curious **human**... the **human's** questions." | conv_vicuna_v1: "...curious **user**... the **user's** questions." | **FIXED** (prompts.SYSTEM) |
 | TextVQA question case | lmms-lab raw, lowercase (`what is the brand…`) | capitalized (`What is the brand…`, = `str.capitalize()`) | **FIXED**: identical for 5000/5000 (before: 5/5000) |
 | TextVQA OCR line | `\nReference OCR token: a, b, …` | same | already identical, 5000/5000. **The OCR tokens were reaching the prompt.** |
-| lmms-lab ocr_tokens vs official file | | — | identical, 5000/5000; row order identical (image ids) |
+| lmms-lab ocr_tokens vs official file | | | identical, 5000/5000; row order identical (image ids) |
 | TextVQA GT answers | lmms-lab `answers` | TextVQA_0.5.1_val.json | identical, 5000/5000 |
 | suffix | `\nAnswer the question using a single word or phrase.` | same | OK (GQA 12578/12578 and POPE 8721/8721 matched prompts identical) |
 | template | `{SYS} USER: <image>\n{q} ASSISTANT:` | same (sep " ", roles USER/ASSISTANT) | OK |
